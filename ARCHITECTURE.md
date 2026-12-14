@@ -1,6 +1,6 @@
 # SafeHaven Architecture
 
-Deep reference for contributors and reviewers. For what SafeHaven is and how to run it, see the [README](../README.md).
+Deep reference for contributors and reviewers. For what SafeHaven is and how to run it, see the [README](README.md).
 
 ## Contents
 
