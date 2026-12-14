@@ -1,6 +1,23 @@
-# SafeHaven Architecture
+# Contributing to SafeHaven
 
-Deep reference for contributors and reviewers. For what SafeHaven is and how to run it, see the [README](README.md).
+SafeHaven is a crisis-support app, so a bug can expose someone. Read the [Architecture](#architecture) section below before changing anything in auth, panic exit, the service worker or the journal. For what the app does and how to run it, see the [README](README.md).
+
+## Development setup
+
+Follow [Install](README.md#install) in the README. Only `MONGODB_URI` and `JWT_SECRET` are required, and `node scripts/seed-demo.js` gives you a working demo account (`demo_main` / `demo1234`).
+
+## Making a change
+
+- Branch off `main` with a prefix that says what it is: `feature/`, `fix/`, `refactor/` or `docs/`.
+- New subsystems get a toggle in `src/config/config.json` and an `init()` in `src/app.js` (see [§2](#2-architectural-design-patterns--system-isolation) and [§11](#11-subsystem-configuration-matrix--feature-toggles)).
+- Never add `localStorage`, persistent cookies, `CacheStorage` writes or anything else that leaves a trace on the device. If a feature truly needs one, call it out in the PR.
+- Anything a duress login shouldn't see must go through `JournalPrivacyService.getPrivacyFilter()` or an equivalent check on `session.duressMode`.
+- Run `npm run build` before opening a PR. There is no test suite yet.
+- Open a PR against `main` and describe what changed and how you checked it.
+
+---
+
+# Architecture
 
 ## Contents
 

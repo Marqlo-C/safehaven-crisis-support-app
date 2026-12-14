@@ -77,21 +77,21 @@ Only two variables are required. Everything else switches on a feature, and `.en
 | `ALLOWED_ORIGIN` | Socket.io CORS origin in production |
 | `PORT`, `HOSTNAME`, `NODE_ENV` | Server basics (defaults: `3000`, `localhost`, `development`) |
 
-Features can also be turned off without touching code in [`src/config/config.json`](src/config/config.json). The full list is in [the architecture doc](ARCHITECTURE.md#11-subsystem-configuration-matrix--feature-toggles).
+Features can also be turned off without touching code in [`src/config/config.json`](src/config/config.json). The full list is in [CONTRIBUTING.md](CONTRIBUTING.md#11-subsystem-configuration-matrix--feature-toggles).
 
 ## How it works
 
 | Piece | Mechanism | Details |
 | :--- | :--- | :--- |
-| No traces on the device | Session-only `HttpOnly` cookie, a service worker that deletes caches instead of filling them, `no-store` and `no-referrer` headers everywhere | [§5](ARCHITECTURE.md#5-zero-trace-security-duress-core--forensic-evasion) |
-| Panic exit | `Escape` or swipe: clear session storage, purge caches, log out, `location.replace` back to the cover | [§5.4](ARCHITECTURE.md#4-zero-latency-multi-vector-panic-exit) |
-| Duress login | Second bcrypt hash per user. A duress login signs `duressMode: true` into the JWT and journal queries filter out private entries | [§5.3](ARCHITECTURE.md#3-dynamic-duress-query-stripping-srcservicesjournalprivacyservicejs) |
-| Chat and SOS | Anonymous names (e.g. `SoftFern`), friend-gated Socket.io rooms. SOS sends a Google Maps link to every trusted contact, rejecting locations older than 5 minutes | [§6](ARCHITECTURE.md#6-real-time-emergency-mesh--incident-dispatch) |
-| Evidence journal | Photos, audio, video and PDFs up to 50 MB, buffered in memory, stored in GridFS, streamed back with byte ranges so media can seek | [§7](ARCHITECTURE.md#7-private-evidence-journal--media-streaming-engine) |
-| SafeBot | Gemma 4 via OpenRouter with a trauma-informed system prompt that surfaces 911 and the hotline. ElevenLabs for speech in and out | [§8](ARCHITECTURE.md#8-support-chat--trauma-informed-pipeline) |
-| Aid map | Mapbox search for shelters, legal, financial and counseling help, widening 20 → 40 → 75 miles, with AI-generated search terms in rural areas | [§9](ARCHITECTURE.md#9-geospatial-search--cascading-aid-discovery) |
+| No traces on the device | Session-only `HttpOnly` cookie, a service worker that deletes caches instead of filling them, `no-store` and `no-referrer` headers everywhere | [§5](CONTRIBUTING.md#5-zero-trace-security-duress-core--forensic-evasion) |
+| Panic exit | `Escape` or swipe: clear session storage, purge caches, log out, `location.replace` back to the cover | [§5.4](CONTRIBUTING.md#4-zero-latency-multi-vector-panic-exit) |
+| Duress login | Second bcrypt hash per user. A duress login signs `duressMode: true` into the JWT and journal queries filter out private entries | [§5.3](CONTRIBUTING.md#3-dynamic-duress-query-stripping-srcservicesjournalprivacyservicejs) |
+| Chat and SOS | Anonymous names (e.g. `SoftFern`), friend-gated Socket.io rooms. SOS sends a Google Maps link to every trusted contact, rejecting locations older than 5 minutes | [§6](CONTRIBUTING.md#6-real-time-emergency-mesh--incident-dispatch) |
+| Evidence journal | Photos, audio, video and PDFs up to 50 MB, buffered in memory, stored in GridFS, streamed back with byte ranges so media can seek | [§7](CONTRIBUTING.md#7-private-evidence-journal--media-streaming-engine) |
+| SafeBot | Gemma 4 via OpenRouter with a trauma-informed system prompt that surfaces 911 and the hotline. ElevenLabs for speech in and out | [§8](CONTRIBUTING.md#8-support-chat--trauma-informed-pipeline) |
+| Aid map | Mapbox search for shelters, legal, financial and counseling help, widening 20 → 40 → 75 miles, with AI-generated search terms in rural areas | [§9](CONTRIBUTING.md#9-geospatial-search--cascading-aid-discovery) |
 
-Diagrams, a file map and code walkthroughs live in [ARCHITECTURE.md](ARCHITECTURE.md).
+Diagrams, a file map and code walkthroughs live in the [Architecture section of CONTRIBUTING.md](CONTRIBUTING.md#architecture).
 
 ## Caveats
 
